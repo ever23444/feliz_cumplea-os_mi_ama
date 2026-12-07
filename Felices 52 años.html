@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Felices 52 años</title>
+<meta name="claude:search" content="Tarjeta de cumpleaños digital en español para una mamá que cumple 52 años. Muestra un sobre con corazón; al tocarlo se abre una carta con palabras cariñosas. Estilo cálido en tonos rosados, parecido a una carta de felicitación animada.">
+<style>
+:root{
+  --bg:#fff3f0; --bg2:#ffe0e0; --ink:#5a2a35; --accent:#d9455f; --paper:#fffdf8;
+  --env:#f4a6b0; --env2:#e98a98; --shadow:rgba(120,40,60,.25);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#2a1319; --bg2:#3b1a23; --ink:#ffe6e9; --accent:#ff8da1; --paper:#4a2430;
+    --env:#b8586b; --env2:#9c4457; --shadow:rgba(0,0,0,.5); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#2a1319; --bg2:#3b1a23; --ink:#ffe6e9; --accent:#ff8da1; --paper:#4a2430;
+  --env:#b8586b; --env2:#9c4457; --shadow:rgba(0,0,0,.5); color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{
+  margin:0; min-height:100vh; background:linear-gradient(160deg,var(--bg),var(--bg2));
+  color:var(--ink); font-family:Georgia,"Times New Roman",serif;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:24px 16px; text-align:center; overflow-x:hidden;
+}
+h1{
+  font-size:clamp(2rem,8vw,3.4rem); margin:0 0 6px; color:var(--accent);
+  font-style:italic; letter-spacing:.5px;
+}
+.sub{margin:0 0 28px; opacity:.8; font-size:1.05rem}
+.scene{position:relative; width:min(340px,88vw); height:230px; cursor:pointer; margin-bottom:12px; -webkit-tap-highlight-color:transparent}
+.env{position:absolute; inset:60px 0 0 0; background:var(--env); border-radius:10px; box-shadow:0 10px 24px var(--shadow); z-index:3; overflow:hidden}
+.env::before,.env::after{content:""; position:absolute; bottom:0; width:0; height:0; border-style:solid}
+.env::before{left:0; border-width:85px 0 0 170px; border-color:transparent transparent transparent var(--env2); opacity:.7}
+.env::after{right:0; border-width:0 0 85px 170px; border-color:transparent transparent var(--env2) transparent; opacity:.0}
+.env .v{position:absolute; left:0; right:0; bottom:0; height:100%;
+  background:linear-gradient(to top right,transparent 49.5%,var(--env2) 50%) left/50% 100% no-repeat,
+             linear-gradient(to top left,transparent 49.5%,var(--env2) 50%) right/50% 100% no-repeat; opacity:.55}
+.flap{position:absolute; top:60px; left:0; width:100%; height:115px; background:var(--env2);
+  clip-path:polygon(0 0,100% 0,50% 100%); transform-origin:top; transition:transform .6s ease, z-index 0s .3s; z-index:4; border-radius:10px 10px 0 0}
+.heart{position:absolute; top:128px; left:50%; transform:translateX(-50%); font-size:2.2rem; z-index:5; transition:opacity .3s; animation:beat 1.2s infinite}
+.paper{position:absolute; left:20px; right:20px; top:70px; height:150px; background:var(--paper); border-radius:6px; z-index:2; transition:transform .7s ease .2s; box-shadow:0 2px 8px var(--shadow)}
+.scene.open .flap{transform:rotateX(180deg); z-index:1}
+.scene.open .paper{transform:translateY(-60px)}
+.scene.open .heart{opacity:0; animation:none}
+.hint{font-size:.95rem; opacity:.75; transition:opacity .3s}
+.hint.gone{opacity:0}
+@keyframes beat{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.18)}}
+
+.letter{
+  width:min(520px,92vw); max-height:0; opacity:0; overflow:hidden;
+  background:var(--paper); border-radius:14px; box-shadow:0 12px 30px var(--shadow);
+  transition:max-height 1s ease, opacity .8s ease, margin .6s ease, padding .6s ease;
+  padding:0 26px; margin-top:0; text-align:left; line-height:1.75; font-size:1.08rem;
+}
+.letter.show{max-height:900px; opacity:1; padding:28px 26px; margin-top:14px}
+.letter h2{margin:0 0 12px; font-size:1.5rem; color:var(--accent); font-style:italic}
+.letter p{margin:0 0 12px}
+.sign{text-align:right; color:var(--accent); font-style:italic; margin-top:16px!important}
+.float{position:fixed; bottom:-40px; font-size:1.4rem; animation:up 6s linear forwards; pointer-events:none; z-index:10}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg); opacity:0}}
+</style>
+</head>
+<body>
+<h1>Felices 52 años</h1>
+<p class="sub">Mamá, hoy es tu día 🎂</p>
+
+<div class="scene" id="scene" role="button" tabindex="0" aria-label="Abrir la carta">
+  <div class="paper"></div>
+  <div class="env"><div class="v"></div></div>
+  <div class="flap"></div>
+  <div class="heart">💌</div>
+</div>
+<div class="hint" id="hint">Toca el sobre para abrir tu carta</div>
+
+<div class="letter" id="letter">
+  <h2>Para ti, mamá</h2>
+  <p>Hoy quiero darte las gracias por cada abrazo, por cada consejo y por cada vez que creíste en mí cuando ni yo mismo lo hacía.</p>
+  <p>Gracias por tu paciencia infinita, por tu fuerza y por ese amor tan grande que siempre ha sido mi lugar seguro.</p>
+  <p>Cumples 52 años y sigues siendo la persona más importante de mi vida. Que Dios te llene de salud, alegría y de todo lo bonito que mereces.</p>
+  <p>Te quiero con todo mi corazón. ¡Feliz cumpleaños!</p>
+  <p class="sign">Con todo mi amor, tu hijo ❤️</p>
+</div>
+
+<script>
+(function(){
+  var scene=document.getElementById('scene'),letter=document.getElementById('letter'),hint=document.getElementById('hint');
+  var opened=false;
+  function hearts(){
+    var e=['❤️','💖','🌸','💕','✨'];
+    for(var i=0;i<14;i++){
+      (function(i){setTimeout(function(){
+        var s=document.createElement('span');s.className='float';
+        s.textContent=e[i%e.length];s.style.left=(Math.random()*92)+'vw';
+        s.style.animationDuration=(4+Math.random()*3)+'s';
+        document.body.appendChild(s);setTimeout(function(){s.remove()},7500);
+      },i*170)})(i);
+    }
+  }
+  function toggle(){
+    opened=!opened;
+    scene.classList.toggle('open',opened);
+    hint.classList.toggle('gone',opened);
+    if(opened){setTimeout(function(){letter.classList.add('show');letter.scrollIntoView({behavior:'smooth',block:'center'})},700);hearts();}
+    else{letter.classList.remove('show');}
+  }
+  scene.addEventListener('click',toggle);
+  scene.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});
+})();
+</script>
+</body>
+</html>
